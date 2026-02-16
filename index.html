@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Copy Helper Buttons</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --green-200: #dcfce7;
+      --green-300: #bbf7d0;
+      --green-900: #14532d;
+      --blue-200: #dbeafe;
+      --blue-300: #bfdbfe;
+      --blue-900: #1e3a8a;
+      --yellow-200: #fef9c3;
+      --yellow-300: #fde047;
+      --yellow-900: #854d0e;
+      --red-200: #fee2e2;
+      --red-300: #fecaca;
+      --red-900: #7f1d1d;
+      --pink-200: #fce7f3;
+      --pink-300: #fbcfe8;
+      --pink-900: #831843;
+      --gray-300: #d1d5db;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: white;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .row.full {
+      display: block;
+    }
+
+    button {
+      position: relative;
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      overflow: hidden;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    button.check::after {
+      content: "\f00c"; /* font-awesome check */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    button.check.active::after {
+      opacity: 1;
+    }
+
+    /* Colors */
+    .btn-green    { background: var(--green-200);  color: var(--green-900); }
+    .btn-green:hover    { background: var(--green-300); }
+    .btn-blue     { background: var(--blue-200);   color: var(--blue-900); }
+    .btn-blue:hover     { background: var(--blue-300); }
+    .btn-yellow   { background: var(--yellow-200); color: var(--yellow-900); }
+    .btn-yellow:hover   { background: var(--yellow-300); }
+    .btn-red      { background: var(--red-200);    color: var(--red-900); }
+    .btn-red:hover      { background: var(--red-300); }
+    .btn-pink     { background: var(--pink-200);   color: var(--pink-900); }
+    .btn-pink:hover     { background: var(--pink-300); }
+
+    .w-full   { width: 100%; }
+    .w-3/4    { width: 75%; }
+    .w-1/4    { width: 25%; }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: var(--gray-300);
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      button {
+        padding: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="content">
+
+    <!-- Row 1 -->
+    <div class="row">
+      <button class="btn-green" data-text="Already submitted">Already submitted</button>
+      <button class="btn-green" data-text="Materials already submitted">Materials already submitted</button>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+      <button class="btn-green" data-text="Materials were not made through contracted lab">Materials were not made through contracted lab</button>
+      <button class="btn-green" data-text="Paid out of pocket">Paid out of pocket</button>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+      <button class="btn-blue" data-text="Per Davis Vision, patient’s benefits have been maximized or exhausted and patient is responsible for the remaining balance after allowance and/or discount has been applied">Bill to Patient - Benefits max / Patient ineligible<br>DAVIS</button>
+      <button class="btn-yellow" data-text="Per Superior Vision, patient’s benefits have been maximized or exhausted and patient is responsible for the remaining balance after allowance and/or discount has been applied">Bill to Patient - Benefits max / Patient ineligible<br>SUPERIOR</button>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+      <button class="btn-blue" data-text="Per Davis Vision, services rendered are non-covered under the patient's benefits or plan">Bill to Patient - Non-Covered Service<br>DAVIS</button>
+      <button class="btn-yellow" data-text="Per Superior Vision, services rendered are non-covered under the patient's benefits or plan">Bill to Patient - Non-Covered Service<br>SUPERIOR</button>
+    </div>
+
+    <!-- Row 5 -->
+    <div class="row">
+      <button class="btn-blue" data-text="Per Davis Vision, patient demographics on the claim do not match what Carrier has on file. Please, contact your local office with the correct information.">Member not found, BTP (Patient cannot be ident.)<br>DAVIS</button>
+      <button class="btn-yellow" data-text="Per Superior Vision, patient demographics on the claim do not match what Carrier has on file. Please, contact your local office with the correct information.">Member not found, BTP (Patient cannot be ident.)<br>SUPERIOR</button>
+    </div>
+
+    <!-- Row 6 - full width -->
+    <button class="btn-green w-full" data-text="15% discount for CLE as stated on Versant portal">15% discount for CLE as stated on Versant portal</button>
+
+    <!-- Row 7 -->
+    <div class="row">
+      <button class="btn-pink w-3/4" data-text="Prov# Per Portal – Practitioner not in member’s network">Prov# Per Portal – Practitioner not in member’s network</button>
+      <button class="btn-blue w-1/4" data-text="Practitioner is not in member's network">ABB NOTE</button>
+    </div>
+
+    <!-- Row 8 -->
+    <button class="btn-pink w-full" data-text="Prov# Provider not found on the dropdown">Prov# Provider not found on the dropdown</button>
+
+    <!-- Row 9 - numbers 4–8 -->
+    <div class="row">
+      <button class="btn-blue" data-text="4">4</button>
+      <button class="btn-blue" data-text="5">5</button>
+      <button class="btn-blue" data-text="6">6</button>
+      <button class="btn-blue" data-text="7">7</button>
+      <button class="btn-blue" data-text="8">8</button>
+    </div>
+
+    <!-- Rows 19–24 -->
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Order stuck on Versant">BILL# Portal Issue - Order stuck on Versant</button>
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Exam Eligibility Taken">BILL# Portal Issue - Exam Eligibility Taken</button>
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Error when pulling benefits">BILL# Portal Issue - Error when pulling benefits</button>
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Error when filing claim Authorization number:">BILL# Portal Issue - Error when filing claim Authorization number:</button>
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Error when filing claim Authorization number: not available">BILL# Portal Issue - Error when filing claim Authorization number: not available</button>
+    <button class="btn-red w-full" data-text="BILL# Portal Issue - Cannot tick box">BILL# Portal Issue - Cannot tick box</button>
+
+    <hr>
+
+    <!-- CALL# row -->
+    <div class="row">
+      <button class="btn-yellow" data-text="CALL# Verify payment">CALL# Verify payment</button>
+      <button class="btn-yellow" data-text="CALL# Retraction E F L">CALL# Retraction E F L</button>
+    </div>
+
+    <!-- AR# row -->
+    <div class="row">
+      <button class="btn-yellow" data-text="AR# Claim in EOB: EFT, DATE, waiting to be posted">AR# Claim in EOB, waiting to be posted</button>
+      <button class="btn-yellow" data-text="Remake of claim typeORIGINALclaim">Remake of claim typeORIGINALclaim</button>
+    </div>
+
+    <button class="btn-yellow w-full" data-text="Posting error - claim fully paid">Posting error - claim fully paid</button>
+
+    <div class="row">
+      <button class="btn-yellow" data-text="Keeping payment for new claim #">Keeping payment for new claim #</button>
+      <button class="btn-yellow" data-text="Posted in returned claim #">Posted in returned claim #</button>
+    </div>
+
+    <button class="btn-yellow w-full" data-text="AR# E re">AR# E re</button>
+
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('button[data-text]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.getAttribute('data-text');
+      
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          // Remove active from all buttons first
+          document.querySelectorAll('button.check').forEach(b => b.classList.remove('active'));
+          
+          // Add checkmark to this button
+          btn.classList.add('check', 'active');
+
+          // Remove after 2 seconds
+          setTimeout(() => {
+            btn.classList.remove('active');
+          }, 2000);
+        })
+        .catch(err => {
+          console.error('Copy failed:', err);
+          alert('Could not copy — please copy manually.');
+        });
+    });
+  });
+</script>
+
+</body>
+</html>
